@@ -1,5 +1,5 @@
-import { useAppSelector, useAppDispatch } from "../app/hooks.js";
-import { changeAvatar, changeName } from "../features/users/userSlice.js";
+import { useAppSelector, useAppDispatch } from "../app/hooks.ts";
+import { changeAvatar, changeName } from "../features/users/userSlice.ts";
 
 interface AvatarProps {
     size?: 'small' | 'medium' | 'large';

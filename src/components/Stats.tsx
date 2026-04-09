@@ -1,22 +1,23 @@
-import Avatar from "./Avatar.js";
-import { changeStats } from "../features/stats/statsSlice.js";
-import { useAppSelector, useAppDispatch } from "../app/hooks.js";
+import Avatar from "./Avatar.tsx";
+import { changeStats } from "../features/stats/statsSlice.ts";
+import { useAppSelector, useAppDispatch } from "../app/hooks.ts";
+import { FOLLOWERS_KEY, FOLLOWING_KEY } from "../utils/constants.ts";
 
 const Stats = () => {
     const { name } =useAppSelector((state) => state.user);
-    const { followers, following } = useAppSelector((state) => state.stats);
+    const { [FOLLOWERS_KEY]: followers, [FOLLOWING_KEY]: following } = useAppSelector((state) => state.stats);
     const dispatch = useAppDispatch();
     const increaseFollowers = () => {
-        dispatch(changeStats({ statsType: 'followers', sum: 1 }));
+        dispatch(changeStats({ statsType: FOLLOWERS_KEY, sum: 1 }));
     };
     const decreaseFollowers = () => {
-        dispatch(changeStats({ statsType: 'followers', sum: -1 }));
+        dispatch(changeStats({ statsType: FOLLOWERS_KEY, sum: -1 }));
     };
     const increaseFollowing = () => {
-        dispatch(changeStats({ statsType: 'following', sum: 1 }));
+        dispatch(changeStats({ statsType: FOLLOWING_KEY, sum: 1 }));
     };
     const decreaseFollowing = () => {
-        dispatch(changeStats({ statsType: 'following', sum: -1 }));
+        dispatch(changeStats({ statsType: FOLLOWING_KEY, sum: -1 }));
     };
     return (
         <div className={'user-stats'}>

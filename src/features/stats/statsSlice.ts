@@ -1,6 +1,7 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import { FOLLOWERS_KEY, FOLLOWING_KEY } from "../../utils/constants";
 
-type StatsType = "followers" | "following";
+type StatsType = typeof FOLLOWERS_KEY | typeof FOLLOWING_KEY;
 
 interface StatsPayload {
     statsType: StatsType;
@@ -10,8 +11,8 @@ interface StatsPayload {
 const statsSlice = createSlice({
     name: "stats",
     initialState: {
-        followers: 10,
-        following: 100
+        [FOLLOWERS_KEY]: 10,
+        [FOLLOWING_KEY]: 100
     },
     reducers: {
         changeStats: (state, action: PayloadAction<StatsPayload> ) => {
